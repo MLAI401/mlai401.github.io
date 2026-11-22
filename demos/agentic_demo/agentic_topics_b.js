@@ -491,9 +491,10 @@
       st.canNext = function () { return !waiting; };
       const rows = HITL_PLAN.map(function (a, k) {
         let state = "";
+        const shown = k < i || (k === i && waiting); // risk stays hidden until the step is reached
         if (k < i) state = needs(a) ? (S.dec[k] === "deny" ? "denied" : "approved &amp; ran") : "ran";
         else if (k === i && waiting) state = "waiting for you";
-        return "<tr" + (k === i ? ' class="is-hl"' : "") + '><td class="l">' + (k + 1) + '</td><td class="l" style="font-family:var(--ag-mono)">' + esc(a.call) + '</td><td><span class="ag-tag ' + (a.risk === "read" ? "obs" : a.risk === "write" ? "thought" : "guard") + '">' + a.risk + '</span></td><td class="l">' + (needs(a) ? "ask" : "auto") + '</td><td class="l">' + state + "</td></tr>";
+        return "<tr" + (k === i ? ' class="is-hl"' : "") + '><td class="l">' + (k + 1) + '</td><td class="l" style="font-family:var(--ag-mono)">' + esc(a.call) + '</td><td>' + (shown ? '<span class="ag-tag ' + (a.risk === "read" ? "obs" : a.risk === "write" ? "thought" : "guard") + '">' + a.risk + "</span>" : '<span style="color:var(--ag-muted,#8a94a6)">?</span>') + '</td><td class="l">' + (shown ? (needs(a) ? "ask" : "auto") : "") + '</td><td class="l">' + state + "</td></tr>";
       }).join("");
       const ran = HITL_PLAN.filter(function (a, k) { return k < i && (!needs(a) || S.dec[k] !== "deny"); });
       const asked = HITL_PLAN.filter(function (a, k) { return k < i + (waiting ? 1 : 0) && needs(a); }).length;
