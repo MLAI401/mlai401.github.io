@@ -1598,7 +1598,7 @@ class SearchPlanningUI {
       // startNode/hubNode are LAYOUT hints only (which screen position needs
       // special sublabel placement to dodge nearby edge-cost badges) — NOT
       // tied to the live-selected start/goal city, which can be anything.
-      graph: SS_GRAPH, layout: SS_NODE_LAYOUT, nodeRadius: 8, viewBoxH: 82,
+      graph: SS_GRAPH, layout: SS_NODE_LAYOUT, nodeRadius: 8, viewBoxH: 92,
       extraClass: 'sl-graph-svg-cities', startNode: SS_DEFAULT_START, hubNode: 'ATL'
     };
   }

@@ -3878,6 +3878,16 @@ body.sl-page::after {
    and auto-scrolled to the bottom, mirroring the Playground's own dynamic
    step table. Height-bounded with its own scrollbar so a long run (IDS,
    BIBF) never pushes the graph out of view. */
+/* Search Strategies live view: never shrink below its content, and only
+   center when there is room ("safe"), so on short screens the city graph
+   stays fully visible and the column scrolls instead of the graph being
+   clipped or covered by the step table. */
+.sl-graph-illustration.sl-ss-live {
+  flex: 0 0 auto;
+  justify-content: safe center;
+  margin: auto 0;
+}
+
 .sl-ss-step-table-section {
   width: 100%;
   display: flex;
