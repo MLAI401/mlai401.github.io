@@ -203,7 +203,14 @@
     ] },
     { id: "practice", label: "Practice", source: "Worked exercises · AIMA Ch. 7, 13, 14", subs: [
       { id: "ex1", label: "1 · Forward Chaining", exercise: true,
-        problem: "Facts {SymptomA, SymptomB}. Rules: R1 SymptomA ∧ SymptomB ⇒ ConditionC · R2 ConditionC ∧ SymptomD ⇒ DiseaseE · R3 SymptomB ⇒ SymptomD · R4 DiseaseE ⇒ PrescribeMedicationF. Trace PL-FC-Entails for PrescribeMedicationF.",
+        problem: "<strong>Known facts:</strong> SymptomA, SymptomB" +
+          '<div style="margin:8px 0 4px"><strong>Rules:</strong></div>' +
+          '<ul style="margin:0 0 8px;padding-left:22px;list-style:none;line-height:1.8">' +
+          "<li><strong>R1:</strong> SymptomA ∧ SymptomB ⇒ ConditionC</li>" +
+          "<li><strong>R2:</strong> ConditionC ∧ SymptomD ⇒ DiseaseE</li>" +
+          "<li><strong>R3:</strong> SymptomB ⇒ SymptomD</li>" +
+          "<li><strong>R4:</strong> DiseaseE ⇒ PrescribeMedicationF</li></ul>" +
+          "<strong>Task:</strong> Trace PL-FC-Entails to decide whether <strong>PrescribeMedicationF</strong> can be inferred.",
         tasks: [
           { type: "num", label: "Initial count[R2]", answer: 2, tol: 0 },
           { type: "mcq", q: "Popping SymptomB fires…", options: ["R1 and R3", "R1 only", "R2"], answer: "R1 and R3", why: "count[R1] 1 → 0 and count[R3] 1 → 0." },
@@ -234,7 +241,18 @@
           "<strong>Why so low?</strong> False positives from the 99.9% healthy majority outnumber true positives by more than 20 to 1.",
         ] },
       { id: "ex3", label: "3 · Burglary Network", exercise: true,
-        problem: "Burglary (B) and Earthquake (E) cause Alarm (A); A causes JohnCalls (J) and MaryCalls (M). Factor the joint, then compute P(b, ¬e, a, j, ¬m) with P(b) = 0.001, P(e) = 0.002, P(a | b, ¬e) = 0.94, P(j | a) = 0.90, P(m | a) = 0.70.",
+        problem: "<strong>Network:</strong>" +
+          '<ul style="margin:0 0 8px;padding-left:22px;list-style:none;line-height:1.8">' +
+          "<li>Burglary (B) and Earthquake (E) → Alarm (A)</li>" +
+          "<li>Alarm (A) → JohnCalls (J) and MaryCalls (M)</li></ul>" +
+          '<div style="margin:8px 0 4px"><strong>Given:</strong></div>' +
+          '<ul style="margin:0 0 8px;padding-left:22px;list-style:none;line-height:1.8">' +
+          "<li>P(b) = 0.001</li>" +
+          "<li>P(e) = 0.002</li>" +
+          "<li>P(a | b, ¬e) = 0.94</li>" +
+          "<li>P(j | a) = 0.90</li>" +
+          "<li>P(m | a) = 0.70</li></ul>" +
+          "<strong>Task:</strong> Factor the joint distribution, then compute <strong>P(b, ¬e, a, j, ¬m)</strong>.",
         tasks: [
           { type: "mcq", q: "Factorisation?", options: ["P(B) P(E) P(A | B, E) P(J | A) P(M | A)", "P(B) P(E) P(A) P(J) P(M)", "P(J | M) P(M | A) P(A | B) P(B | E) P(E)"], answer: "P(B) P(E) P(A | B, E) P(J | A) P(M | A)", why: "Each node given its parents." },
           { type: "num", label: "P(¬m | a)", answer: 0.3, tol: 0.0001 },
@@ -246,7 +264,13 @@
           "<strong>Product:</strong> 0.001 × 0.998 × 0.94 = 0.00093812; × 0.90 × 0.30 = × 0.27 → <strong>0.0002532924</strong> (≈ 0.0253%).",
         ] },
       { id: "ex4", label: "4 · Forward Filtering", exercise: true,
-        problem: "Umbrella world: P(Rain₀) = 0.5; T: Rain → Rain 0.7, ¬Rain → Rain 0.3; P(u | Rain) = 0.9, P(u | ¬Rain) = 0.2. Umbrella seen on days 1 and 2. Find P(Rain₁ | u₁) and P(Rain₂ | u₁, u₂).",
+        problem: "<strong>Umbrella world model:</strong>" +
+          '<ul style="margin:0 0 8px;padding-left:22px;list-style:none;line-height:1.8">' +
+          "<li><strong>Prior:</strong> P(Rain₀) = 0.5</li>" +
+          "<li><strong>Transition:</strong> P(Rain<sub>t</sub> | Rain<sub>t−1</sub>) = 0.7, P(Rain<sub>t</sub> | ¬Rain<sub>t−1</sub>) = 0.3</li>" +
+          "<li><strong>Sensor:</strong> P(u | Rain) = 0.9, P(u | ¬Rain) = 0.2</li></ul>" +
+          "<strong>Evidence:</strong> the umbrella is seen on day 1 and day 2.<br>" +
+          "<strong>Task:</strong> Find <strong>P(Rain₁ | u₁)</strong> and <strong>P(Rain₂ | u₁, u₂)</strong>.",
         tasks: [
           { type: "num", label: "Predicted P(Rain₁)", answer: 0.5, tol: 0.001 },
           { type: "num", label: "P(Rain₁ | u₁)", answer: 0.8182, tol: 0.001 },
